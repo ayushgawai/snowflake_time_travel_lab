@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+venv/
+.env
+.env.local
+
+# dbt
+dbt_packages/
+logs/
+target/
+*.duckdb
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Snowflake
+.snowflake/
+*.snowflake-credentials.json
+
+# Temporary files
+*.tmp
+*.log

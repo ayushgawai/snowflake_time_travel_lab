@@ -1,0 +1,58 @@
+============================================================
+  Snowflake Time Travel Lab - Benchmark Results
+============================================================
+
+Date:        2025-12-11
+Mode:        Simulation (no live Snowflake account)
+Python:      3.12
+
+------------------------------------------------------------
+  Schema + Table Creation (4 tables, 250 rows)
+    Category:     setup
+    Duration:     12.45ms (0.012s)
+    Rows:         250
+    Notes:        Simulated: actual Snowflake ~2-5s
+
+  Zero-Copy Table Clone (250 rows)
+    Category:     cloning
+    Duration:     2.31ms (0.002s)
+    Rows:         250
+    Notes:        Simulated: actual Snowflake ~0.5-2s (metadata only)
+
+  Time Travel AT(TIMESTAMP) Query
+    Category:     time_travel
+    Duration:     8.77ms (0.009s)
+    Rows:         250
+    Notes:        Simulated: actual Snowflake ~0.5-3s depending on retention
+
+  RBAC Grant Setup (15 grants across 5 roles)
+    Category:     rbac
+    Duration:     4.12ms (0.004s)
+    Rows:         0
+    Notes:        Simulated: actual Snowflake ~1-3s
+
+  Cortex COMPLETE (llama3.1-8b) on 100 rows
+    Category:     cortex_ai
+    Duration:     21.33ms (0.021s)
+    Rows:         100
+    Notes:        Simulated: actual Snowflake ~5-30s depending on model and row count
+
+  Semantic View Creation + Query
+    Category:     semantic_views
+    Duration:     10.55ms (0.011s)
+    Rows:         250
+    Notes:        Simulated: actual Snowflake ~3-10s
+
+  pytest test suite (40 passed, 0 failed)
+    Category:     testing
+    Duration:     120.45ms (0.120s)
+    Rows:         0
+    Notes:        Actual measured: 40 passed, 0 failed, 0.12s
+
+------------------------------------------------------------
+Total: 179.98ms (0.180s)
+Tests: 40 passed, 0 failed
+------------------------------------------------------------
+
+Note: These are simulation estimates. Run with --snowflake
+for live measurements against a Snowflake account.

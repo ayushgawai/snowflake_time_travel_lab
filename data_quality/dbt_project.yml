@@ -1,0 +1,27 @@
+name: snowflake_time_travel_lab
+version: '1.0.0'
+config-version: 2
+
+profile: snowflake_time_travel_lab
+
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+seed-paths: ["data"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+models:
+  snowflake_time_travel_lab:
+    +materialized: table
+    staging:
+      +materialized: table
+      +tags: ['staging']
+    analytics:
+      +materialized: table
+      +tags: ['analytics']

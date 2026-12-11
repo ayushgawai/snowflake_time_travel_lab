@@ -1,0 +1,89 @@
+version: 2
+
+sources:
+  - name: raw
+    database: snowflake_time_travel_lab
+    schema: raw
+    tables:
+      - name: sales
+        columns:
+          - name: sale_id
+            tests:
+              - unique
+              - not_null
+          - name: product_name
+            tests:
+              - not_null
+          - name: category
+            tests:
+              - not_null
+          - name: quantity
+            tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_be_between:
+                  min_value: 1
+                  max_value: 1000
+          - name: unit_price
+            tests:
+              - not_null
+              - dbt_expectations.expect_column_values_to_be_between:
+                  min_value: 0.01
+                  max_value: 9999.99
+          - name: sale_date
+            tests:
+              - not_null
+          - name: region
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['US-East', 'US-West', 'EU-West', 'APAC', 'LATAM']
+      - name: customers
+        columns:
+          - name: customer_id
+            tests:
+              - unique
+              - not_null
+          - name: email
+            tests:
+              - not_null
+      - name: products
+        columns:
+          - name: product_id
+            tests:
+              - unique
+              - not_null
+          - name: product_name
+            tests:
+              - not_null
+
+models:
+  - name: stg_sales
+    columns:
+      - name: sale_id
+        tests:
+          - unique
+          - not_null
+      - name: product_name_clean
+        tests:
+          - not_null
+      - name: quantity
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 1000
+      - name: unit_price_clean
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0.01
+              max_value: 9999.99
+
+  - name: fct_sales
+    columns:
+      - name: total_revenue
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0.01
+      - name: revenue_bucket
+        tests:
+          - accepted_values:
+              values: ['High', 'Medium', 'Low']
